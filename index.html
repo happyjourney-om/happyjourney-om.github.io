@@ -19,9 +19,14 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
 // ===== PASTE YOUR WEB APP LINK BELOW (the one ending in /exec) =====
 var APP_URL = "https://script.google.com/macros/s/AKfycbzlhW8YZxDjARlHVbb50HFpVd5jCnjtfXvZkrg67PB85_Vv1qdNKocZHtbkSlObawQRZw/exec";
 // ====================================================================
+// ===== SIZE: 1 = normal, 0.9 = 10% smaller, 0.8 = 20% smaller, 1.1 = bigger =====
+var ZOOM = 0.9;
+// ====================================================================
 if (!/^https:\/\/script\.google\.com\/.+\/exec/.test(APP_URL)) { document.getElementById("msg").style.display = "flex"; }
 else { var f = document.createElement("iframe"); f.src = APP_URL; f.title = "Happy Journey Desk";
-  f.allow = "clipboard-read; clipboard-write; fullscreen"; document.body.appendChild(f); }
+  f.allow = "clipboard-read; clipboard-write; fullscreen";
+  if (ZOOM > 0 && ZOOM !== 1) { f.style.width = (100 / ZOOM) + "%"; f.style.height = (100 / ZOOM) + "%"; f.style.transform = "scale(" + ZOOM + ")"; f.style.transformOrigin = "0 0"; }
+  document.body.appendChild(f); }
 </script>
 </body>
 </html>
